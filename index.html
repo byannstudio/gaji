@@ -405,22 +405,36 @@ e.target.value='';
 
 $('exportBtn').onclick=()=>{
 
-let csv='nama,phpi,day1,day2\n'
-+people.map(p=>[
-p.name,p.phpi,p.day1,p.day2
-].join(',')).join('\n');
+  let csv='Nama,Denda,Total Gaji\n'
+  +people.map(p=>{
 
-let a=document.createElement('a');
+    let denda=Number(p.day1||0)+Number(p.day2||0);
 
-a.href=URL.createObjectURL(
-new Blob([csv],{type:'text/csv'})
-);
+    let honor=
+      Number($('base').value||0)
+      +Number(p.phpi||0)
+      -Number(p.day1||0)
+      -Number(p.day2||0);
 
-a.download='daftar-honor.csv';
+    return[
+      `"${p.name}"`,
+      denda,
+      honor
+    ].join(',');
 
-a.click();
+  }).join('\n');
 
-URL.revokeObjectURL(a.href);
+  let a=document.createElement('a');
+
+  a.href=URL.createObjectURL(
+    new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'})
+  );
+
+  a.download='daftar-honor.csv';
+
+  a.click();
+
+  URL.revokeObjectURL(a.href);
 
 };
 
