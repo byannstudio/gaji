@@ -1,37 +1,307 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Simulasi Honor & Closing Budget</title>
+
 <style>
-:root{--border:#d8dce0;--bg:#f7f8fa;--text:#202124;--muted:#70757a;--green:#e7f1ed}
-*{box-sizing:border-box}body{font-family:Arial,Helvetica,sans-serif;color:var(--text);background:#fff;margin:0;padding:22px}
-.wrap{max-width:1100px;margin:auto}h1{font-size:22px;margin:0 0 8px}p{color:#555;line-height:1.5;margin:0 0 18px}.section{font-weight:600;margin:18px 0 10px}
-.inputs{display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:8px}.field,.stat{border:1px solid var(--border);border-radius:10px;padding:10px;background:#fff}.field label,.stat label{display:block;font-size:11px;color:var(--muted);margin-bottom:6px}.field input{width:100%;border:1px solid #c8cdd2;border-radius:7px;padding:8px;font-size:14px}.check{margin:10px 0;font-size:12px}.stats{display:grid;grid-template-columns:repeat(5,minmax(130px,1fr));gap:8px}.stat strong{font-size:14px;display:block}.stat.green{background:var(--green)}.note{font-size:12px;color:#73777b;margin:10px 0}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.btn{border:1px solid #c9cdd1;background:#fff;border-radius:8px;padding:8px 12px;cursor:pointer;font-size:12px}.btn:hover{background:#f1f3f4}input[type=search]{width:100%;border:1px solid #c8cdd2;border-radius:8px;padding:9px;margin:4px 0 10px}
-.table-wrap{overflow:auto;max-height:570px;border:1px solid var(--border);border-radius:10px}table{border-collapse:collapse;width:100%;min-width:700px;font-size:12px}th,td{border-bottom:1px solid #e4e6e8;padding:9px 8px;text-align:left;vertical-align:middle}th{position:sticky;top:0;background:#f8f9fa;z-index:1}td input{width:100%;min-width:72px;border:1px solid #c8cdd2;border-radius:7px;padding:7px;font-size:12px}td.name{min-width:190px}td.net{font-weight:600;white-space:nowrap}.footer{margin-top:14px;font-size:12px;color:#777}.hidden{display:none}
-@media(max-width:750px){body{padding:12px}.inputs{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats .stat:last-child{grid-column:span 2}}
-</style></head>
-<body><div class="wrap">
+:root{
+  --border:#d8dce0;
+  --bg:#f7f8fa;
+  --text:#202124;
+  --muted:#70757a;
+  --green:#e7f1ed
+}
+
+*{box-sizing:border-box}
+
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--text);
+  background:#fff;
+  margin:0;
+  padding:22px
+}
+
+.wrap{max-width:1100px;margin:auto}
+
+h1{font-size:22px;margin:0 0 8px}
+
+p{
+  color:#555;
+  line-height:1.5;
+  margin:0 0 18px
+}
+
+.section{font-weight:600;margin:18px 0 10px}
+
+.inputs{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(150px,1fr));
+  gap:8px
+}
+
+.field,.stat{
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:10px;
+  background:#fff
+}
+
+.field label,.stat label{
+  display:block;
+  font-size:11px;
+  color:var(--muted);
+  margin-bottom:6px
+}
+
+.field input{
+  width:100%;
+  border:1px solid #c8cdd2;
+  border-radius:7px;
+  padding:8px;
+  font-size:14px
+}
+
+.check{margin:10px 0;font-size:12px}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(130px,1fr));
+  gap:8px
+}
+
+.stat strong{font-size:14px;display:block}
+.stat.green{background:var(--green)}
+
+.note{
+  font-size:12px;
+  color:#73777b;
+  margin:10px 0
+}
+
+.toolbar{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin:12px 0
+}
+
+.btn{
+  border:1px solid #c9cdd1;
+  background:#fff;
+  border-radius:8px;
+  padding:8px 12px;
+  cursor:pointer;
+  font-size:12px
+}
+
+.btn:hover{background:#f1f3f4}
+
+input[type=search]{
+  width:100%;
+  border:1px solid #c8cdd2;
+  border-radius:8px;
+  padding:9px;
+  margin:4px 0 10px
+}
+
+.table-wrap{
+  overflow:auto;
+  max-height:570px;
+  border:1px solid var(--border);
+  border-radius:10px
+}
+
+table{
+  border-collapse:collapse;
+  width:100%;
+  min-width:700px;
+  font-size:12px
+}
+
+th,td{
+  border-bottom:1px solid #e4e6e8;
+  padding:9px 8px;
+  text-align:left;
+  vertical-align:middle
+}
+
+th{
+  position:sticky;
+  top:0;
+  background:#f8f9fa;
+  z-index:1
+}
+
+td input{
+  width:100%;
+  min-width:72px;
+  border:1px solid #c8cdd2;
+  border-radius:7px;
+  padding:7px;
+  font-size:12px
+}
+
+td.name{min-width:190px}
+td.net{font-weight:600;white-space:nowrap}
+
+.footer{
+  margin-top:14px;
+  font-size:12px;
+  color:#777
+}
+
+.hidden{display:none}
+
+@media(max-width:750px){
+  body{padding:12px}
+  .inputs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats .stat:last-child{grid-column:span 2}
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
 <h1>Simulasi Honor & Closing Budget</h1>
-<p>Simulasi fleksibel: atur dana, honor dasar, makan per orang, dan biaya tambahan. PHPI dan denda dihitung pada tiap anggota.</p>
+
+<p>
+Simulasi fleksibel: atur dana, honor dasar, makan per orang,
+dan biaya tambahan. PHPI menambah honor, hanya denda Day 1
+dan Day 2 yang mengurangi honor. Makan ditambahkan ke closing
+personal dan total pengeluaran.
+</p>
+
 <div class="section">Atur angka simulasi sendiri</div>
+
 <div class="inputs">
-<div class="field"><label>Dana awal (Rp)</label><input id="fund" type="number" value="39651158" min="0"></div>
-<div class="field"><label>Honor dasar per orang (Rp)</label><input id="base" type="number" value="250000" min="0"></div>
-<div class="field"><label>Makan default per orang (Rp)</label><input id="meal" type="number" value="30000" min="0"></div>
-<div class="field"><label>Biaya print / tambahan (Rp)</label><input id="extra" type="number" value="2000000" min="0"></div>
+
+<div class="field">
+<label>Dana awal (Rp)</label>
+<input id="fund" type="number" value="39651158" min="0">
 </div>
-<label class="check"><input id="includeExtra" type="checkbox" checked> Masukkan biaya print/tambahan</label>
+
+<div class="field">
+<label>Honor dasar per orang (Rp)</label>
+<input id="base" type="number" value="250000" min="0">
+</div>
+
+<div class="field">
+<label>Makan default per orang (Rp)</label>
+<input id="meal" type="number" value="30000" min="0">
+</div>
+
+<div class="field">
+<label>Biaya print / tambahan (Rp)</label>
+<input id="extra" type="number" value="2000000" min="0">
+</div>
+
+</div>
+
+<label class="check">
+<input id="includeExtra" type="checkbox" checked>
+Masukkan biaya print/tambahan
+</label>
+
 <div class="stats">
-<div class="stat"><label>Total honor bersih</label><strong id="totalHonor">—</strong></div><div class="stat"><label>Total makan</label><strong id="totalMeal">—</strong></div><div class="stat"><label>Print/tambahan</label><strong id="totalExtra">—</strong></div><div class="stat"><label>Total pengeluaran</label><strong id="totalExpense">—</strong></div><div class="stat green"><label>Sisa dana</label><strong id="leftover">—</strong></div>
-</div><div class="stats" style="margin-top:8px"><div class="stat green"><label>Closing personal rata-rata</label><strong id="avgClosing">—</strong></div></div>
-<div class="note">Honor per orang = honor dasar + PHPI − denda Day 1 − denda Day 2. Closing personal = honor bersih + makan.</div>
-<div class="toolbar"><button class="btn" id="reset">Reset angka awal</button><button class="btn" id="importBtn">Impor daftar 74 orang (CSV)</button><button class="btn" id="exportBtn">Ekspor CSV</button><input id="csvFile" class="hidden" type="file" accept=".csv,text/csv"></div>
-<input type="search" id="search" placeholder="Cari nama...">
-<div class="table-wrap"><table><thead><tr><th>No.</th><th>Nama</th><th>PHPI (+)</th><th>Denda Day 1</th><th>Denda Day 2</th><th>Honor bersih</th><th>Makan</th><th>Closing personal</th></tr></thead><tbody id="tbody"></tbody></table></div>
-<div class="footer">Untuk GitHub Pages: simpan file ini sebagai <b>index.html</b> di root repository. Daftar anggota dapat diimpor melalui CSV dengan kolom: nama, phpi, day1, day2 (contoh: Masaid Zul Ikram,100000,0,0).</div>
+
+<div class="stat">
+<label>Total honor bersih</label>
+<strong id="totalHonor">—</strong>
 </div>
+
+<div class="stat">
+<label>Total makan</label>
+<strong id="totalMeal">—</strong>
+</div>
+
+<div class="stat">
+<label>Print/tambahan</label>
+<strong id="totalExtra">—</strong>
+</div>
+
+<div class="stat">
+<label>Total pengeluaran</label>
+<strong id="totalExpense">—</strong>
+</div>
+
+<div class="stat green">
+<label>Sisa dana</label>
+<strong id="leftover">—</strong>
+</div>
+
+</div>
+
+<div class="stats" style="margin-top:8px">
+
+<div class="stat green">
+<label>Closing personal rata-rata</label>
+<strong id="avgClosing">—</strong>
+</div>
+
+</div>
+
+<div class="note">
+Honor bersih = honor dasar + PHPI − denda Day 1 − denda Day 2.
+Makan DITAMBAHKAN (+) ke closing personal dan total pengeluaran;
+bukan pengurang honor.
+</div>
+
+<div class="toolbar">
+
+<button class="btn" id="reset">Reset angka awal</button>
+
+<button class="btn" id="importBtn">
+Impor daftar 74 orang (CSV)
+</button>
+
+<button class="btn" id="exportBtn">
+Ekspor CSV
+</button>
+
+<input id="csvFile" class="hidden" type="file" accept=".csv,text/csv">
+
+</div>
+
+<input type="search" id="search" placeholder="Cari nama...">
+
+<div class="table-wrap">
+
+<table>
+
+<thead>
+<tr>
+<th>No.</th>
+<th>Nama</th>
+<th>PHPI (+)</th>
+<th>Denda Day 1</th>
+<th>Denda Day 2</th>
+<th>Honor bersih</th>
+<th>Makan (+)</th>
+<th>Closing personal (Honor + Makan)</th>
+</tr>
+</thead>
+
+<tbody id="tbody"></tbody>
+
+</table>
+
+</div>
+
+<div class="footer">
+Untuk GitHub Pages: simpan file ini sebagai <b>index.html</b>
+di root repository. Daftar anggota dapat diimpor melalui CSV
+dengan kolom: nama, phpi, day1, day2.
+</div>
+
+</div>
+
 <script>
+
 const initial=[
 {name:'Masaid Zul Ikram',phpi:100000,day1:0,day2:0},
 {name:'Ahmad Daffa Islamay Fasya Askari',phpi:100000,day1:0,day2:0},
@@ -53,13 +323,191 @@ const initial=[
 {name:'Wilda Arifah',phpi:100000,day1:0,day2:0},
 {name:'Akhdiat Stiyawan Fajri',phpi:100000,day1:0,day2:0}
 ];
-let people=initial.map(x=>({...x}));const $=id=>document.getElementById(id);const rupiah=n=>'Rp'+Math.round(n||0).toLocaleString('id-ID');
-function render(){let q=$('search').value.toLowerCase();let body='';people.forEach((p,i)=>{if(!p.name.toLowerCase().includes(q))return;let honor=Number($('base').value||0)+Number(p.phpi||0)-Number(p.day1||0)-Number(p.day2||0);let meal=Number($('meal').value||0);let closing=honor+meal;body+=`<tr><td>${i+1}</td><td class="name">${escapeHtml(p.name)}</td><td><input type="number" min="0" value="${p.phpi}" data-i="${i}" data-k="phpi"></td><td><input type="number" min="0" value="${p.day1}" data-i="${i}" data-k="day1"></td><td><input type="number" min="0" value="${p.day2}" data-i="${i}" data-k="day2"></td><td class="net">${rupiah(honor)}</td><td>${rupiah(meal)}</td><td class="net">${rupiah(closing)}</td></tr>`});$('tbody').innerHTML=body;
-let sumHonor=people.reduce((s,p)=>s+Number($('base').value||0)+Number(p.phpi||0)-Number(p.day1||0)-Number(p.day2||0),0),sumMeal=people.length*Number($('meal').value||0),ex=$('includeExtra').checked?Number($('extra').value||0):0,total=sumHonor+sumMeal+ex,left=Number($('fund').value||0)-total;
-$('totalHonor').textContent=rupiah(sumHonor);$('totalMeal').textContent=rupiah(sumMeal);$('totalExtra').textContent=rupiah(ex);$('totalExpense').textContent=rupiah(total);$('leftover').textContent=rupiah(left);$('avgClosing').textContent=rupiah(people.length?(sumHonor+sumMeal)/people.length:0);
-$('tbody').querySelectorAll('input').forEach(inp=>inp.addEventListener('change',e=>{let i=+e.target.dataset.i,k=e.target.dataset.k;people[i][k]=Math.max(0,+e.target.value||0);render()}));}
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-['fund','base','meal','extra','includeExtra','search'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',render));$('reset').onclick=()=>{$('fund').value=39651158;$('base').value=250000;$('meal').value=30000;$('extra').value=2000000;$('includeExtra').checked=true;people=initial.map(x=>({...x}));render()};
-$('importBtn').onclick=()=> $('csvFile').click();$('csvFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;let text=await f.text();let rows=text.trim().split(/\r?\n/).slice(1);people=rows.map(line=>{let c=line.split(',');return{name:(c[0]||'').trim(),phpi:+(c[1]||0),day1:+(c[2]||0),day2:+(c[3]||0)}}).filter(p=>p.name);render();e.target.value=''};
-$('exportBtn').onclick=()=>{let csv='nama,phpi,day1,day2\n'+people.map(p=>[p.name,p.phpi,p.day1,p.day2].join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='daftar-honor.csv';a.click();URL.revokeObjectURL(a.href)};render();
-</script></body></html>
+
+let people=initial.map(x=>({...x}));
+
+const $=id=>document.getElementById(id);
+
+const rupiah=n=>'Rp'+Math.round(n||0).toLocaleString('id-ID');
+
+function render(){
+
+let q=$('search').value.toLowerCase();
+let body='';
+
+people.forEach((p,i)=>{
+
+if(!p.name.toLowerCase().includes(q))return;
+
+let honor=
+Number($('base').value||0)
++Number(p.phpi||0)
+-Number(p.day1||0)
+-Number(p.day2||0);
+
+let meal=Number($('meal').value||0);
+let closing=honor+meal;
+
+body+=`
+<tr>
+<td>${i+1}</td>
+<td class="name">${escapeHtml(p.name)}</td>
+
+<td>
+<input type="number" min="0" value="${p.phpi}"
+data-i="${i}" data-k="phpi">
+</td>
+
+<td>
+<input type="number" min="0" value="${p.day1}"
+data-i="${i}" data-k="day1">
+</td>
+
+<td>
+<input type="number" min="0" value="${p.day2}"
+data-i="${i}" data-k="day2">
+</td>
+
+<td class="net">${rupiah(honor)}</td>
+<td>${rupiah(meal)}</td>
+<td class="net">${rupiah(closing)}</td>
+</tr>
+`;
+
+});
+
+$('tbody').innerHTML=body;
+
+let sumHonor=people.reduce((s,p)=>
+s+
+Number($('base').value||0)
++Number(p.phpi||0)
+-Number(p.day1||0)
+-Number(p.day2||0),0);
+
+let sumMeal=people.length*Number($('meal').value||0);
+
+let ex=$('includeExtra').checked
+?Number($('extra').value||0)
+:0;
+
+let total=sumHonor+sumMeal+ex;
+
+let left=Number($('fund').value||0)-total;
+
+$('totalHonor').textContent=rupiah(sumHonor);
+$('totalMeal').textContent=rupiah(sumMeal);
+$('totalExtra').textContent=rupiah(ex);
+$('totalExpense').textContent=rupiah(total);
+$('leftover').textContent=rupiah(left);
+
+$('avgClosing').textContent=rupiah(
+people.length?(sumHonor+sumMeal)/people.length:0
+);
+
+$('tbody').querySelectorAll('input').forEach(inp=>
+inp.addEventListener('change',e=>{
+
+let i=+e.target.dataset.i;
+let k=e.target.dataset.k;
+
+people[i][k]=Math.max(0,+e.target.value||0);
+
+render();
+
+})
+);
+
+}
+
+function escapeHtml(s){
+
+return String(s).replace(/[&<>"']/g,c=>({
+'&':'&amp;',
+'<':'&lt;',
+'>':'&gt;',
+'"':'&quot;',
+"'":'&#39;'
+}[c]));
+
+}
+
+['fund','base','meal','extra','includeExtra','search']
+.forEach(id=>
+$(id).addEventListener(
+id==='search'?'input':'change',
+render
+)
+);
+
+$('reset').onclick=()=>{
+
+$('fund').value=39651158;
+$('base').value=250000;
+$('meal').value=30000;
+$('extra').value=2000000;
+$('includeExtra').checked=true;
+
+people=initial.map(x=>({...x}));
+
+render();
+
+};
+
+$('importBtn').onclick=()=>$('csvFile').click();
+
+$('csvFile').onchange=async e=>{
+
+let f=e.target.files[0];
+
+if(!f)return;
+
+let text=await f.text();
+
+let rows=text.trim().split(/\r?\n/).slice(1);
+
+people=rows.map(line=>{
+
+let c=line.split(',');
+
+return{
+name:(c[0]||'').trim(),
+phpi:+(c[1]||0),
+day1:+(c[2]||0),
+day2:+(c[3]||0)
+};
+
+}).filter(p=>p.name);
+
+render();
+
+e.target.value='';
+
+};
+
+$('exportBtn').onclick=()=>{
+
+let csv='nama,phpi,day1,day2\n'
++people.map(p=>[
+p.name,p.phpi,p.day1,p.day2
+].join(',')).join('\n');
+
+let a=document.createElement('a');
+
+a.href=URL.createObjectURL(
+new Blob([csv],{type:'text/csv'})
+);
+
+a.download='daftar-honor.csv';
+
+a.click();
+
+URL.revokeObjectURL(a.href);
+
+};
+
+render();
+
+</script>
+</body>
+</html>
